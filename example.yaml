@@ -22,5 +22,5 @@ packages:
   neopixel_uhr_package: github://SmartHome-yourself/esphome-neopixel-uhr/neopixel-uhr.yaml@main
 
 ota:
-  platform: esphome
-  password: !secret ota_password
+  - platform: esphome
+    encryption:
