@@ -25,8 +25,8 @@ esp8266:
   board: d1_mini
 
 ota:
-  platform: esphome
-  password: !secret ota_password
+  - platform: esphome
+    encryption:
 
 wifi:
   ssid: ${wifi_ssid}
