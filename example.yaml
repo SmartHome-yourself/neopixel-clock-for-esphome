@@ -18,9 +18,7 @@ substitutions:
   minimum_brightness: "30"
   
 # Neopixel-Uhr als Package laden
+# OTA (platform esphome + encryption) kommt aus dem Package.
+# Kein lokaler ota-Block: sonst WARNING "merged multiple configurations ... port(s) [8266]".
 packages:
   neopixel_uhr_package: github://SmartHome-yourself/esphome-neopixel-uhr/neopixel-uhr.yaml@main
-
-ota:
-  - platform: esphome
-    encryption:
