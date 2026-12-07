@@ -54,15 +54,20 @@ packages:
 ```  
   
 ## API-Encryption
-Wer jetzt noch seine eigenen Sicherheitsschlüssel für die API-Verschlüsselung und/oder OTA verwenden möchte kann diese wie gewohnt einfach angeben und somit den Standard überschreiben:
+OTA kommt bereits aus dem Package (`platform: esphome` + `encryption:`). Einen zweiten, identischen `ota`-Block in der Projekt-YAML nicht setzen, sonst warnt ESPHome mit „merged multiple configurations for ota platform esphome“.
+
+Wer eigene Schlüssel für API und OTA setzen möchte, überschreibt gezielt so:
 ```
 # Generiere einen eigenen encryption key unter: https://esphome.io/components/api.html
 api:
   encryption:
     key: "+xGZsEOk6f+w1+8/m2cQBVRBZXBTBwh85Ivxl+ODUco="
 
+# Nur bei bewusstem Override; Port/Passwort-Abweichungen hier belassen.
 ota:
-  password: "HierDeinOTA-PW"
+  - platform: esphome
+    encryption:
+      key: "+xGZsEOk6f+w1+8/m2cQBVRBZXBTBwh85Ivxl+ODUco="
 ```
 
 Der Standard API-Encryption Key lautet: **99xlZAKGxtHBJYZzZ3Tee9t5s4yEwKlOS0ZBIOOCQOs=**  
